@@ -1,0 +1,16 @@
+# Configurazione leggera di Streamlit per il mini-PC
+[server]
+headless = true
+fileWatcherType = "none"     # nessun thread che sorveglia i file: dopo una modifica si riavvia il servizio
+runOnSave = false
+maxUploadSize = 1            # MB: si carica solo il piccolo file del client OAuth
+enableStaticServing = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[logger]
+level = "warning"

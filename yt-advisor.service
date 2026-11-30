@@ -1,0 +1,17 @@
+[Unit]
+Description=YT Community Advisor (Streamlit)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/yt-advisor
+ExecStart=%h/yt-advisor/.venv/bin/streamlit run app.py --server.port 8501 --server.address 0.0.0.0
+# Meno memoria: un solo paio di aree di allocazione invece di una per thread
+Environment=MALLOC_ARENA_MAX=2
+# Tetto di sicurezza: oltre 300 MB il sistema rallenta il servizio, oltre 500 MB lo riavvia
+MemoryHigh=300M
+MemoryMax=500M
+Nice=5
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

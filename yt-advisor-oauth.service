@@ -1,0 +1,8 @@
+[Unit]
+Description=YT Community Advisor - ricevitore del collegamento a YouTube Analytics (avviato su richiesta)
+Requires=yt-advisor-oauth.socket
+
+[Service]
+WorkingDirectory=%h/yt-advisor
+ExecStart=%h/yt-advisor/.venv/bin/python oauth_receiver.py
+Environment=MALLOC_ARENA_MAX=2

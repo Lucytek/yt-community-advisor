@@ -1,0 +1,7 @@
+[Unit]
+Description=YT Community Advisor - fotografia giornaliera dei canali seguiti
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/yt-advisor
+ExecStart=%h/yt-advisor/.venv/bin/python snapshot.py

@@ -1,0 +1,17 @@
+# Segreti: mai nel repository
+.env
+data/
+*.json
+!package.json
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Streamlit (la configurazione condivisa è .streamlit/config.toml)
+.streamlit/secrets.toml
+
+# Varie
+*.md.bak
+strategia*.md

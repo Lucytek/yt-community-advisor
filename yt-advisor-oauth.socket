@@ -1,0 +1,8 @@
+[Unit]
+Description=YT Community Advisor - porta del ricevitore del collegamento a YouTube Analytics
+
+[Socket]
+ListenStream=127.0.0.1:8765
+
+[Install]
+WantedBy=sockets.target
