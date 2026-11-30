@@ -1,4 +1,15 @@
-# YT Community Advisor
+<p align="center">
+  <img src="assets/logo.svg" width="120" alt="Logo di YT Community Advisor">
+</p>
+
+<h1 align="center">YT Community Advisor</h1>
+
+<p align="center">
+  Analizza un canale YouTube e ti dice cosa fare per far crescere la community.<br>
+  Gratuito, senza AI a pagamento, gira su un piccolo server di casa.
+</p>
+
+![La pagina iniziale di YT Community Advisor](assets/screenshot.webp)
 
 Analizza un canale YouTube (dati pubblici) e dice cosa fare per far crescere la partecipazione del pubblico:
 
@@ -153,6 +164,7 @@ journalctl --user -u yt-advisor-snapshot -n 20     # esito dell'ultima fotografi
 - `app.py` – interfaccia web Streamlit
 - `test_offline.py` – test senza rete su dati finti
 - `install.sh`, `*.service`, `*.socket`, `*.timer` – installazione e servizi systemd utente
+- `assets/` – logo (SVG e PNG) e schermata
 
 ## Limiti
 

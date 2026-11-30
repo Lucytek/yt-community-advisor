@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 from datetime import datetime
+from pathlib import Path
 
 import altair as alt
 import numpy as np
@@ -19,7 +20,8 @@ from pipeline import analyze
 from youtube_data import YouTubeError
 
 load_dotenv()
-st.set_page_config(page_title="YT Community Advisor", page_icon="📈", layout="wide")
+_LOGO = Path(__file__).parent / "assets" / "logo.png"
+st.set_page_config(page_title="YT Community Advisor", page_icon=str(_LOGO) if _LOGO.exists() else "📈", layout="wide")
 
 GRADE_COLOR = {"A": "#2e9e5b", "B": "#7cb342", "C": "#f0a020", "D": "#d9534f", "?": "#8a8a8a"}
 st.markdown("""
@@ -141,7 +143,10 @@ with st.sidebar:
                     history.set_tracked(cid, False)
                     st.rerun()
 
-st.title("📈 YT Community Advisor")
+t1, t2 = st.columns([1, 14], vertical_alignment="center")
+if _LOGO.exists():
+    t1.image(str(_LOGO), width=64)
+t2.title("YT Community Advisor")
 st.caption("Analizza un canale YouTube e ti dice cosa fare per far crescere la partecipazione del pubblico.")
 
 c1, c2 = st.columns([2, 3])
