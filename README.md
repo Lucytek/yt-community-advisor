@@ -178,3 +178,7 @@ journalctl --user -u yt-advisor-snapshot -n 20     # esito dell'ultima fotografi
 
 MIT, vedi `LICENSE`.
 - Lo storico parte dal giorno in cui segui un canale: i confronti a 7 giorni arrivano dopo 1-2 settimane.
+
+---
+
+Sviluppato da [Lucytek](https://github.com/Lucytek).
