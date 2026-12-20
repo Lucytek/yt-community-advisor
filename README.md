@@ -173,11 +173,11 @@ journalctl --user -u yt-advisor-snapshot -n 20     # esito dell'ultima fotografi
 - Senza il collegamento ad Analytics si leggono solo dati pubblici: niente fidelizzazione né fonti di traffico.
 - La pagina non ha password: chi è sulla stessa rete può vederla, compresi i dati di Analytics del canale
   collegato. Non esporla su internet senza un accesso protetto (per esempio una VPN come Tailscale).
+- Lo storico parte dal giorno in cui segui un canale: i confronti a 7 giorni arrivano dopo 1-2 settimane.
 
 ## Licenza
 
 MIT, vedi `LICENSE`.
-- Lo storico parte dal giorno in cui segui un canale: i confronti a 7 giorni arrivano dopo 1-2 settimane.
 
 ---
 
