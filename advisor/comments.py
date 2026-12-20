@@ -50,8 +50,9 @@ def analyze_comments(comments: dict[str, list[dict]], channel_id: str = "") -> d
     pairs = Counter()
     for c in all_c:
         w = re.findall(r"[a-zà-ü]+", c["text"].lower())
-        pairs.update({f"{a} {b}" for a, b in zip(w, w[1:])
-                      if a not in STOPWORDS and b not in STOPWORDS and len(a) > 3 and len(b) > 3})
+        # dict e non set: una coppia conta una volta per commento, ma l'ordine resta quello del testo
+        pairs.update(dict.fromkeys(f"{a} {b}" for a, b in zip(w, w[1:])
+                                   if a not in STOPWORDS and b not in STOPWORDS and len(a) > 3 and len(b) > 3).keys())
 
     def direct(c):
         return bool(DIRECT_Q.search(c["question"])) and not re.search(r"[\"«»“”]", c["question"])

@@ -266,7 +266,8 @@ def topic_performance(df: pd.DataFrame, channel_title: str) -> pd.DataFrame:
         return pd.DataFrame()
     out = pd.DataFrame(chosen)
     score_by_id = d.set_index("id")["score"]
-    out["p"] = [pvalue(score_by_id[list(ids)], score_by_id.drop(list(ids))) for ids in out["ids"]]
+    # sorted: l'ordine di un insieme cambia a ogni avvio, e con lui il risultato del test a campione
+    out["p"] = [pvalue(score_by_id[sorted(ids)], score_by_id.drop(sorted(ids))) for ids in out["ids"]]
     out["affidabilita"] = out["p"].map(reliability)
     out = out[out["affidabilita"].notna()].sort_values("score", ascending=False)
     # Ripristina le maiuscole come appaiono nei titoli ("PC gaming" e non "pc gaming")
