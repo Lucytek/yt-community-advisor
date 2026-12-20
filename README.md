@@ -159,9 +159,11 @@ journalctl --user -u yt-advisor-snapshot -n 20     # esito dell'ultima fotografi
 - `history.py` – storico SQLite: fotografie, visualizzazioni a 7 giorni, crescita nelle ultime 24 ore
 - `snapshot.py` – fotografia notturna dei canali seguiti (lanciato dal timer)
 - `metrics.py` – metriche, punteggio «rispetto al solito», argomenti, test di affidabilità
-- `advisor.py` – motore di regole che scrive il report (soglie e testi modificabili qui)
+- `advisor/` – motore di regole che scrive il report (soglie e testi modificabili qui): `report.py` è il punto di
+  partenza, poi `grades.py` (pagella), `findings.py` (cosa funziona e cosa no), `priorities.py`, `ideas.py`,
+  `studio.py` (regole sui dati di YouTube Analytics), `comments.py` ed `export.py`
 - `pipeline.py` – il flusso completo di un'analisi, usato da pagina e riga di comando
-- `app.py` – interfaccia web Streamlit
+- `app.py` – interfaccia web Streamlit; `ui/` contiene la barra laterale e le schede, una per file
 - `test_offline.py` – test senza rete su dati finti
 - `install.sh`, `*.service`, `*.socket`, `*.timer` – installazione e servizi systemd utente
 - `assets/` – logo (SVG e PNG) e schermata
